@@ -70,7 +70,7 @@ class PanelPeminjamController
         $keterangan = trim($_POST['keterangan'] ?? '');
         $kode = trim($_POST['kode_peminjaman'] ?? $this->generateKode());
 
-        // cek alat tersedia
+        
         $stmt = mysqli_prepare($this->koneksi, "SELECT * FROM alat WHERE id=? AND status='tersedia' AND stok > 0");
         mysqli_stmt_bind_param($stmt, "i", $idAlat);
         mysqli_stmt_execute($stmt);
@@ -94,7 +94,7 @@ class PanelPeminjamController
         $ok = mysqli_stmt_execute($stmt);
 
         if ($ok) {
-            // update status/stok alat
+           
             $stokBaru = (int)$alat['stok'] - $jumlah;
             $status = $stokBaru <= 0 ? 'dipinjam' : 'tersedia';
             $stmt2 = mysqli_prepare($this->koneksi, "UPDATE alat SET stok=?, status=? WHERE id=?");
@@ -111,7 +111,7 @@ class PanelPeminjamController
         exit;
     }
 
-    /** Daftar alat yang sedang dipinjam (untuk dikembalikan) */
+    
     public function aktif()
     {
         $title = 'Kembalikan Alat';
@@ -147,7 +147,7 @@ class PanelPeminjamController
         mysqli_stmt_bind_param($stmt, "si", $today, $id);
         mysqli_stmt_execute($stmt);
 
-        // kembalikan stok alat
+        
         $idAlat = (int)$pinjam['id_alat'];
         $jumlah = (int)$pinjam['jumlah'];
         mysqli_query($this->koneksi, "UPDATE alat SET stok = stok + $jumlah, status='tersedia' WHERE id=$idAlat");
