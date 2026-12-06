@@ -3,7 +3,7 @@
     <div class="container">
         <div class="row align-items-center">
             <div class="col-lg-7">
-                <h1 class="display-5 text-white">Sistem <span>Peminjaman Alat Sarana</span></h1>
+                <h1 class="display-5 text-white">Sistem <span>Peminjaman Alat Sarana berbasis web</span></h1>
                 <p class="lead mb-4">peminjaman alat sarana dengan mudah dn efisien</p>
                 <div class="d-flex gap-3 flex-wrap">
                     <a href="index.php?module=auth&action=loginUser" class="btn btn-primary btn-lg">Mulai Sekarang</a>
