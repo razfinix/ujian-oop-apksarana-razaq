@@ -37,7 +37,7 @@ class PanelPeminjamController
         $r = mysqli_query($this->koneksi, "SELECT COUNT(*) as c FROM peminjaman WHERE id_peminjam=$id AND status='dipinjam'");
         if ($r) $aktif = (int)mysqli_fetch_assoc($r)['c'];
 
-        require __DIR__ . '/../../views/panel_peminjam/dashboard.php';
+        require __DIR__ . '/../../views/panelpeminjam/dashboard.php';
     }
 
     /** Form pinjam alat */
@@ -52,13 +52,13 @@ class PanelPeminjamController
             ORDER BY a.nama_alat ASC
         ");
         $kode = $this->generateKode();
-        require __DIR__ . '/../../views/panel_peminjam/pinjam.php';
+        require __DIR__ . '/../../views/panelpeminjam/pinjam.php';
     }
 
     public function storePinjam()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: index.php?module=panel_peminjam&action=pinjam");
+            header("Location: index.php?module=panelpeminjam&action=pinjam");
             exit;
         }
 
@@ -77,12 +77,12 @@ class PanelPeminjamController
         $alat = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
         if (!$alat) {
             $_SESSION['error'] = "Alat tidak tersedia.";
-            header("Location: index.php?module=panel_peminjam&action=pinjam");
+            header("Location: index.php?module=panelpeminjam&action=pinjam");
             exit;
         }
         if ($jumlah > (int)$alat['stok']) {
             $_SESSION['error'] = "Stok tidak cukup.";
-            header("Location: index.php?module=panel_peminjam&action=pinjam");
+            header("Location: index.php?module=panelpeminjam&action=pinjam");
             exit;
         }
 
@@ -102,12 +102,12 @@ class PanelPeminjamController
             mysqli_stmt_execute($stmt2);
 
             $_SESSION['success'] = "Peminjaman berhasil dicatat.";
-            header("Location: index.php?module=panel_peminjam&action=aktif");
+            header("Location: index.php?module=panelpeminjam&action=aktif");
             exit;
         }
 
         $_SESSION['error'] = "Gagal menyimpan peminjaman.";
-        header("Location: index.php?module=panel_peminjam&action=pinjam");
+        header("Location: index.php?module=panelpeminjam&action=pinjam");
         exit;
     }
 
@@ -123,7 +123,7 @@ class PanelPeminjamController
             WHERE p.id_peminjam = $id AND p.status = 'dipinjam'
             ORDER BY p.tanggal_kembali ASC
         ");
-        require __DIR__ . '/../../views/panel_peminjam/aktif.php';
+        require __DIR__ . '/../../views/panelpeminjam/aktif.php';
     }
 
     public function kembalikan($id)
@@ -138,7 +138,7 @@ class PanelPeminjamController
 
         if (!$pinjam) {
             $_SESSION['error'] = "Data peminjaman tidak ditemukan.";
-            header("Location: index.php?module=panel_peminjam&action=aktif");
+            header("Location: index.php?module=panelpeminjam&action=aktif");
             exit;
         }
 
@@ -153,7 +153,7 @@ class PanelPeminjamController
         mysqli_query($this->koneksi, "UPDATE alat SET stok = stok + $jumlah, status='tersedia' WHERE id=$idAlat");
 
         $_SESSION['success'] = "Alat berhasil dikembalikan.";
-        header("Location: index.php?module=panel_peminjam&action=aktif");
+        header("Location: index.php?module=panelpeminjam&action=aktif");
         exit;
     }
 
@@ -168,20 +168,20 @@ class PanelPeminjamController
             WHERE p.id_peminjam = $id
             ORDER BY p.id DESC
         ");
-        require __DIR__ . '/../../views/panel_peminjam/riwayat.php';
+        require __DIR__ . '/../../views/panelpeminjam/riwayat.php';
     }
 
     public function profil()
     {
         $title = 'Profil Saya';
         $user = $this->model->ambil($_SESSION['user']['id']);
-        require __DIR__ . '/../../views/panel_peminjam/profil.php';
+        require __DIR__ . '/../../views/panelpeminjam/profil.php';
     }
 
     public function updateProfil()
     {
         if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-            header("Location: index.php?module=panel_peminjam&action=profil");
+            header("Location: index.php?module=panelpeminjam&action=profil");
             exit;
         }
         $id = $_SESSION['user']['id'];
@@ -199,7 +199,7 @@ class PanelPeminjamController
             $up = Upload::fotoProfil($_FILES['foto'], $current['foto'] ?? null);
             if ($up === false) {
                 $_SESSION['error'] = "Upload foto gagal (jpg/png/webp max 2MB)";
-                header("Location: index.php?module=panel_peminjam&action=profil");
+                header("Location: index.php?module=panelpeminjam&action=profil");
                 exit;
             }
             $fotoBaru = $up;
@@ -218,7 +218,7 @@ class PanelPeminjamController
         } else {
             $_SESSION['error'] = "Gagal memperbarui profil!";
         }
-        header("Location: index.php?module=panel_peminjam&action=profil");
+        header("Location: index.php?module=panelpeminjam&action=profil");
         exit;
     }
 
